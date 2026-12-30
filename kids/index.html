@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 идей для настоящих приключений без планшета</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F4EE; --ink:#141414; --muted:#6B6B6B;
+    --btn:#F2BDD0; --btn-hover:#F2A9C6; --deep:#B0447C; --pink:#F2A9C6; --chip:#F7DCE6;
+    --card:#FFFFFF; --line:#EAE3D8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Manrope',-apple-system,'Segoe UI',Roboto,sans-serif;
+    line-height:1.5; font-size:15.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px}
+
+  header{padding:50px 0 24px; text-align:center}
+  .eyebrow{
+    display:inline-block; font-weight:800; font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--deep);
+    background:var(--chip); padding:7px 16px; border-radius:999px; margin-bottom:18px;
+  }
+  h1{
+    font-family:'Yeseva One',serif; font-weight:400;
+    font-size:clamp(32px,5.2vw,50px); line-height:1.12;
+  }
+  .lead{max-width:580px; margin:16px auto 0; color:var(--muted); font-size:16.5px}
+  .hero-note{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:20px}
+  .hero-note span{
+    background:var(--card); border:1px solid var(--line); border-radius:999px;
+    padding:8px 16px; font-size:13px; font-weight:600;
+  }
+  .hero-note b{color:var(--deep)}
+  .actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:22px}
+  .dl-btn{
+    display:inline-block; text-decoration:none;
+    background:var(--deep); color:#fff;
+    font-family:inherit; font-weight:800; font-size:15px;
+    padding:13px 28px; border-radius:999px; transition:transform .1s;
+  }
+  .dl-btn:hover{transform:translateY(-1px)}
+  .random-btn{
+    appearance:none; border:none; cursor:pointer;
+    background:var(--btn); color:var(--ink);
+    font-family:'Manrope',sans-serif; font-weight:800; font-size:15px;
+    padding:13px 28px; border-radius:999px; transition:transform .1s;
+  }
+  .random-btn:hover{background:var(--btn-hover)}
+  .random-btn:active{transform:scale(.98)}
+
+  /* ── Возраст ───────────────────────────── */
+  .agebox{padding:10px 0 22px}
+  .age-card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:22px 24px 18px; text-align:center;
+  }
+  .age-card h2{
+    font-family:'Yeseva One',serif; font-weight:400; font-size:24px; margin-bottom:12px;
+  }
+  .ages{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+  .achip{
+    appearance:none; cursor:pointer; font-family:'Manrope',sans-serif;
+    background:var(--bg); border:1px solid var(--line); color:var(--ink);
+    font-weight:800; font-size:14.5px; padding:10px 0; width:56px; border-radius:14px;
+    transition:all .15s;
+  }
+  .achip.all{width:120px}
+  .achip:hover{border-color:var(--pink)}
+  .achip.on{background:var(--deep); border-color:var(--deep); color:#fff}
+  #age-count{margin-top:12px; font-size:13.5px; color:var(--muted); font-weight:600}
+  #age-count b{color:var(--deep)}
+
+  /* ── Случайная идея ────────────────────── */
+  #rnd-result{
+    display:none; max-width:640px; margin:18px auto 0;
+    background:var(--chip); border-radius:18px; padding:20px 22px 16px; text-align:left;
+  }
+  #rnd-result.show{display:block}
+  #rnd-result .rlabel{font-weight:800; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--deep); margin-bottom:6px}
+  #rnd-result h3{font-family:'Yeseva One',serif; font-weight:400; font-size:20px; margin-bottom:6px}
+  #rnd-result p{font-size:14px; color:#2A2A2A}
+  #rnd-result .card-foot{justify-content:flex-start; gap:8px; margin-top:10px}
+  #rnd-result .copy{padding:8px 18px}
+
+  /* ── Меню ──────────────────────────────── */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,244,238,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line); padding:12px 0;
+  }
+  nav .wrap{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+  nav a{
+    flex:0 0 auto; text-decoration:none; color:var(--ink);
+    background:var(--card); border:1px solid var(--line);
+    padding:7px 12px; border-radius:999px;
+    font-size:12.5px; font-weight:700; white-space:nowrap; transition:all .15s;
+  }
+  nav a:hover{background:var(--chip); border-color:var(--pink)}
+  nav a .n{color:var(--deep); margin-right:5px}
+
+  /* ── Как пользоваться и лайфхаки ───────── */
+  .howto{padding:30px 0 6px}
+  .howto-card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 26px 20px}
+  h2.sec{font-family:'Yeseva One',serif; font-weight:400; font-size:27px; line-height:1.2; margin-bottom:8px}
+  .howto p{color:#2A2A2A; margin-bottom:10px}
+  .rules{margin:12px 0 4px; padding:0; list-style:none}
+  .rules li{position:relative; padding-left:26px; margin-bottom:8px; font-size:14.5px; color:#2A2A2A}
+  .rules li::before{content:'✿'; position:absolute; left:4px; top:0; color:var(--deep); font-size:13px}
+  .callout{margin-top:14px; padding:13px 16px; border-radius:14px; background:var(--chip); font-size:14.5px}
+  .callout b{color:var(--deep)}
+  .callout.calm2{background:var(--bg); border:1px dashed var(--pink)}
+
+  /* ── Фильтры ───────────────────────────── */
+  .filters{display:flex; gap:8px; flex-wrap:wrap; padding:24px 0 4px}
+  .fchip{
+    appearance:none; cursor:pointer; font-family:'Manrope',sans-serif;
+    background:var(--card); border:1px solid var(--line); color:var(--ink);
+    font-weight:700; font-size:13.5px; padding:8px 16px; border-radius:999px; transition:all .15s;
+  }
+  .fchip:hover{border-color:var(--pink)}
+  .fchip.on{background:var(--chip); border-color:var(--pink); color:var(--deep)}
+  .fnote{padding:6px 0 0; font-size:13px; color:var(--muted); display:none}
+  .fnote.show{display:block}
+
+  /* ── Разделы и карточки ────────────────── */
+  section{padding:32px 0 6px; scroll-margin-top:110px}
+  .sec-head{margin-bottom:14px}
+  .sec-head .tag{
+    font-family:'Manrope',sans-serif; font-weight:800; display:inline-block;
+    font-size:13px; letter-spacing:.08em; background:var(--deep); color:#fff;
+    border-radius:8px; padding:3px 10px; vertical-align:middle; margin-right:10px;
+    transform:translateY(-4px);
+  }
+  .sec-head p{color:var(--muted); margin-top:4px; font-size:14.5px}
+  section.dim{display:none}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px 20px 13px; margin-bottom:12px;
+    transition:box-shadow .2s;
+  }
+  .card.flash{box-shadow:0 0 0 3px var(--pink)}
+  .card.hide{display:none}
+  .card-head{display:flex; align-items:baseline; gap:10px; margin-bottom:8px}
+  .card-num{font-family:'Yeseva One',serif; font-weight:400; font-size:20px; color:var(--deep); flex:0 0 auto; min-width:34px}
+  .card-head h3{font-size:16px; font-weight:800; line-height:1.3; flex:1}
+  .star{
+    appearance:none; border:none; background:none; cursor:pointer;
+    font-size:19px; line-height:1; color:#C9BFC2; padding:2px 4px; flex:0 0 auto;
+    transition:color .15s, transform .1s;
+  }
+  .star:hover{transform:scale(1.15)}
+  .star.on{color:var(--deep)}
+  .zav{color:var(--ink); font-weight:600; font-size:14.5px; margin-bottom:8px}
+  .fld{display:flex; gap:8px; margin-bottom:6px; font-size:14.5px; color:#2A2A2A}
+  .fld .lab{
+    flex:0 0 auto; font-weight:800; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted); transform:translateY(2px); width:86px;
+  }
+  .fld.play .lab{color:var(--deep)}
+  .fld.upr .lab{color:var(--pink)}
+  .fld.upr{color:var(--muted)}
+  .prep-chip{
+    display:inline-block; background:var(--chip); border-radius:999px;
+    padding:3px 12px; font-weight:600; font-size:13.5px;
+  }
+  .meta{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 4px}
+  .meta span{
+    background:var(--bg); border:1px solid var(--line); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; font-weight:700; color:var(--muted);
+  }
+  .meta span b{color:var(--deep)}
+  .card-foot{display:flex; justify-content:flex-end; margin-top:8px}
+  .copy{
+    appearance:none; border:none; cursor:pointer;
+    background:var(--btn); color:var(--ink);
+    font-family:inherit; font-weight:800; font-size:13px;
+    padding:7px 16px; border-radius:999px;
+    transition:background .15s, transform .1s;
+  }
+  .copy:hover{background:var(--btn-hover)}
+  .copy:active{transform:scale(.97)}
+  .copy.ok{background:var(--deep); color:#fff}
+
+  /* ── Финал ─────────────────────────────── */
+  .tg{padding:40px 0 56px}
+  .tg-card{background:var(--deep); color:#fff; border-radius:22px; padding:32px 28px; text-align:center}
+  .tg-card h2{font-family:'Yeseva One',serif; font-weight:400; font-size:clamp(28px,4.5vw,38px); line-height:1.15; margin-bottom:12px}
+  .tg-card p{max-width:560px; margin:0 auto 10px; font-size:15px; color:rgba(255,255,255,.92)}
+  .tg-btn{
+    display:inline-block; margin-top:14px; text-decoration:none;
+    background:#fff; color:var(--ink); font-weight:800; font-size:15px;
+    padding:13px 30px; border-radius:999px; transition:transform .1s;
+  }
+  .tg-btn:hover{transform:translateY(-1px)}
+  .tg-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+  .tg-actions .tg-btn{margin-top:0}
+  .tg-btn.ghost{background:transparent; border:1.5px solid rgba(255,255,255,.75); color:#fff}
+  .tg-btn.ghost:hover{background:rgba(255,255,255,.14)}
+  footer{border-top:1px solid var(--line); padding:20px 0 32px; text-align:center}
+  footer p{font-size:13px; color:var(--muted)}
+
+  @media (max-width:560px){
+    header{padding-top:36px}
+    .card{padding:13px 14px 11px}
+    .fld{flex-direction:column; gap:2px}
+    .fld .lab{width:auto; transform:none}
+    .card-foot{justify-content:stretch}
+    .copy{width:100%}
+    .achip{width:48px; padding:9px 0}
+    .achip.all{width:110px}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <span class="eyebrow" id="h-eyebrow"></span>
+  <h1 id="h-title"></h1>
+  <p class="lead" id="h-lead"></p>
+  <div class="hero-note">
+    <span id="h-age"></span>
+  </div>
+  <div class="actions">
+    <a class="dl-btn" href="100-priklyucheniya.pdf" download>Скачать PDF</a>
+    <button class="random-btn" id="rnd-btn">Вытащить случайную идею</button>
+  </div>
+  <div id="rnd-result">
+    <p class="rlabel" id="rnd-label"></p>
+    <h3 id="rnd-title"></h3>
+    <p id="rnd-text"></p>
+    <div class="meta" id="rnd-meta"></div>
+    <div class="card-foot">
+      <button class="copy" id="rnd-copy">Скопировать</button>
+      <button class="random-btn" id="rnd-again" style="padding:8px 18px; font-size:13px">Ещё идея</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap agebox">
+  <div class="age-card">
+    <h2>Сколько лет ребёнку?</h2>
+    <div class="ages" id="ages"></div>
+    <p id="age-count"></p>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap" id="nav-list"></div>
+</nav>
+
+<div class="wrap howto">
+  <div class="howto-card">
+    <h2 class="sec">Как пользоваться подборкой</h2>
+    <p id="howto-text"></p>
+    <p style="font-weight:800" id="rules-title">Перед началом</p>
+    <ul class="rules" id="rules-list"></ul>
+    <p class="callout"><b>Маленький лайфхак для родителей:</b> <span id="lifehack-text"></span></p>
+    <p class="callout calm2"><b><span id="calm-title"></span>.</b> <span id="calm-text"></span> <span id="calm-goal"></span></p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="filters">
+    <button class="fchip" id="f-nomat">Только без материалов</button>
+    <button class="fchip" id="f-fav">Только избранное ★</button>
+  </div>
+  <p class="fnote" id="f-note">Ничего не нашлось — попробуйте выключить фильтр или выбрать другой возраст.</p>
+</div>
+
+<div id="sections"></div>
+
+<div class="wrap tg">
+  <div class="tg-card">
+    <h2 id="tg-title"></h2>
+    <p id="tg-text"></p>
+    <p id="tg-text2"></p>
+    <div class="tg-actions">
+      <a class="tg-btn" href="https://t.me/violettaproai" target="_blank" rel="noopener">Подписаться в Telegram</a>
+      <a class="tg-btn ghost" href="https://instagram.com/violetta.svet" target="_blank" rel="noopener">Мой блог</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>100 идей для настоящих приключений без планшета · копируйте, отмечайте звёздочкой, играйте вместе</p>
+</footer>
+
+<script src="idei-priklyucheniya-data.js"></script>
+<script>
+var FAV_KEY = "prik-idei-fav";
+var favs = {};
+try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "{}"); } catch(e) { favs = {}; }
+var age = null, fNomat = false, fFav = false;
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function isNomat(item){ return item.prep.indexOf("Не нужны") === 0; }
+
+document.getElementById('h-eyebrow').textContent = IDEI.eyebrow;
+document.getElementById('h-title').textContent = IDEI.title;
+document.getElementById('h-lead').textContent = IDEI.lead;
+document.getElementById('h-age').innerHTML = IDEI.age.replace(/(от 3 до 10 лет)/, '<b>$1</b>');
+document.getElementById('howto-text').textContent = IDEI.howto;
+document.getElementById('lifehack-text').textContent = IDEI.lifehack;
+document.getElementById('calm-title').textContent = IDEI.calmTitle;
+document.getElementById('calm-text').textContent = IDEI.calm;
+document.getElementById('calm-goal').textContent = IDEI.calmGoal;
+document.getElementById('tg-title').textContent = IDEI.tgTitle;
+document.getElementById('tg-text').textContent = IDEI.tgText;
+document.getElementById('tg-text2').textContent = IDEI.tgText2;
+document.getElementById('rules-list').innerHTML = IDEI.rules.map(function(r){ return '<li>' + esc(r) + '</li>'; }).join('');
+
+/* Возраст */
+var agesHtml = '<button class="achip all on" data-age="all">Все возрасты</button>';
+for (var a = 3; a <= 10; a++) agesHtml += '<button class="achip" data-age="' + a + '">' + a + '</button>';
+document.getElementById('ages').innerHTML = agesHtml;
+document.getElementById('ages').addEventListener('click', function(ev){
+  var b = ev.target.closest('.achip');
+  if (!b) return;
+  age = (b.getAttribute('data-age') === 'all') ? null : parseInt(b.getAttribute('data-age'), 10);
+  document.querySelectorAll('.achip').forEach(function(x){ x.classList.toggle('on', x === b); });
+  applyFilters();
+});
+
+/* Рендер разделов */
+var navHtml = "", secHtml = "";
+IDEI.sections.forEach(function(sec){
+  navHtml += '<a href="#' + sec.num + '"><span class="n">' + sec.num + '</span>' + sec.short + '</a>';
+  var cards = sec.items.map(function(item){
+    var on = favs[item.n] ? ' on' : '';
+    return '<div class="card" id="idea-' + item.n + '"' + (isNomat(item) ? ' data-nm="1"' : '') + '>' +
+      '<div class="card-head"><span class="card-num">' + item.n + '</span><h3>' + esc(item.t) + '</h3>' +
+      '<button class="star' + on + '" data-star="' + item.n + '" aria-label="В избранное">' + (favs[item.n] ? '★' : '☆') + '</button></div>' +
+      '<p class="zav">' + esc(item.zav) + '</p>' +
+      '<div class="fld"><span class="lab">Подготовить</span><span class="prep-chip">' + esc(item.prep) + '</span></div>' +
+      '<div class="fld play"><span class="lab">Как играть</span><span>' + esc(item.play) + '</span></div>' +
+      '<div class="meta"><span>Возраст: <b>' + item.amin + '–' + item.amax + ' лет</b></span><span>Время: <b>' + esc(item.time) + '</b></span></div>' +
+      '<div class="fld upr"><span class="lab">Усложнение</span><span>' + esc(item.upr) + '</span></div>' +
+      '</div>';
+  }).join('');
+  secHtml += '<section id="' + sec.num + '" class="wrap"><div class="sec-head">' +
+    '<h2 class="sec"><span class="tag">' + sec.num + '</span>' + esc(sec.name) + '</h2>' +
+    '<p>' + esc(sec.sub) + '</p></div>' + cards + '</section>';
+});
+document.getElementById('nav-list').innerHTML = navHtml;
+document.getElementById('sections').innerHTML = secHtml;
+
+/* Копирование */
+function ideaText(item){
+  return item.n + '. ' + item.t + '\n' +
+    'Сюжет: ' + item.zav + '\n' +
+    'Подготовить: ' + item.prep + '\n' +
+    'Как играть: ' + item.play + '\n' +
+    'Возраст: ' + item.amin + '–' + item.amax + ' лет · Время: ' + item.time + '\n' +
+    'Усложнение: ' + item.upr;
+}
+function bindCopy(btn, getText){
+  btn.addEventListener('click', function(){
+    var text = getText();
+    var done = function(){
+      btn.classList.add('ok'); var old = btn.textContent; btn.textContent = 'Скопировано ✓';
+      setTimeout(function(){ btn.classList.remove('ok'); btn.textContent = old; }, 1600);
+    };
+    var fallback = function(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  });
+}
+
+/* Звёздочки */
+document.addEventListener('click', function(ev){
+  var star = ev.target.closest('.star');
+  if (!star) return;
+  var n = parseInt(star.getAttribute('data-star'), 10);
+  if (favs[n]) { delete favs[n]; star.classList.remove('on'); star.textContent = '☆'; }
+  else { favs[n] = 1; star.classList.add('on'); star.textContent = '★'; }
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch(e){}
+  if (fFav) applyFilters();
+});
+
+/* Фильтры */
+function match(item){
+  if (age !== null && (item.amin > age || item.amax < age)) return false;
+  if (fNomat && !isNomat(item)) return false;
+  if (fFav && !favs[item.n]) return false;
+  return true;
+}
+function applyFilters(){
+  var anyVisible = false, total = 0;
+  IDEI.sections.forEach(function(sec){
+    var secEl = document.getElementById(sec.num);
+    var visible = 0;
+    sec.items.forEach(function(item){
+      var ok = match(item);
+      document.getElementById('idea-' + item.n).classList.toggle('hide', !ok);
+      if (ok) visible++;
+    });
+    secEl.classList.toggle('dim', visible === 0);
+    if (visible > 0) anyVisible = true;
+    total += visible;
+  });
+  var countEl = document.getElementById('age-count');
+  countEl.innerHTML = age === null
+    ? 'Показаны все <b>' + total + '</b> идей'
+    : 'Подходит идей: <b>' + total + '</b> для возраста ' + age;
+  document.getElementById('f-nomat').classList.toggle('on', fNomat);
+  document.getElementById('f-fav').classList.toggle('on', fFav);
+  document.getElementById('f-note').classList.toggle('show', !anyVisible);
+}
+document.getElementById('f-nomat').addEventListener('click', function(){ fNomat = !fNomat; applyFilters(); });
+document.getElementById('f-fav').addEventListener('click', function(){ fFav = !fFav; applyFilters(); });
+
+/* Случайная идея из видимых */
+function visiblePool(){
+  var pool = [];
+  IDEI.sections.forEach(function(sec){
+    sec.items.forEach(function(item){ if (match(item)) pool.push({item:item, sec:sec}); });
+  });
+  return pool;
+}
+function showRandom(){
+  var pool = visiblePool();
+  var res = document.getElementById('rnd-result');
+  if (!pool.length) {
+    res.classList.add('show');
+    document.getElementById('rnd-label').textContent = 'Пока ничего не подходит';
+    document.getElementById('rnd-title').textContent = 'Попробуйте другой возраст или выключите фильтр';
+    document.getElementById('rnd-text').textContent = '';
+    document.getElementById('rnd-meta').innerHTML = '';
+    return;
+  }
+  var pick = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('rnd-label').textContent = 'Раздел ' + pick.sec.num + ' · ' + pick.sec.name;
+  document.getElementById('rnd-title').textContent = pick.item.n + '. ' + pick.item.t;
+  document.getElementById('rnd-text').textContent = pick.item.zav + ' ' + pick.item.play;
+  document.getElementById('rnd-meta').innerHTML =
+    '<span>Возраст: <b>' + pick.item.amin + '–' + pick.item.amax + ' лет</b></span><span>Время: <b>' + esc(pick.item.time) + '</b></span>';
+  res.classList.add('show');
+  var card = document.getElementById('idea-' + pick.item.n);
+  if (card && !card.classList.contains('hide')) {
+    card.classList.add('flash');
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(function(){ card.classList.remove('flash'); }, 2200);
+  }
+}
+document.getElementById('rnd-btn').addEventListener('click', showRandom);
+document.getElementById('rnd-again').addEventListener('click', showRandom);
+bindCopy(document.getElementById('rnd-copy'), function(){
+  var t = document.getElementById('rnd-title').textContent;
+  var num = t.split('.')[0];
+  var item = null;
+  IDEI.sections.forEach(function(sec){ sec.items.forEach(function(x){ if (String(x.n) === num) item = x; }); });
+  return item ? ideaText(item) : t;
+});
+
+applyFilters();
+</script>
+
+</body>
+</html>
