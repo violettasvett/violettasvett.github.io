@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@violetta.svet — блог с нуля с ИИ</title>
-<meta name="description" content="Веду блог с нуля и показываю всё как есть. Бесплатные материалы: пять промптов для блога, гайд про первый пост и гайд по нейросетям с нуля.">
+<meta name="description" content="Веду блог с нуля и показываю всё как есть. Промпты для блога и жизни, гайды по ИИ и 100 идей для детей без планшета.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -128,6 +128,11 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
   .top nav{display:none}
   .mat{flex-direction:row}
 }
+.matgrid h3{margin:12px 0 0;font:italic 26px Georgia;color:var(--rose)}
+.matgrid .mat{position:relative}
+.matgrid .go:after{content:"";position:absolute;inset:0}
+.matgrid .mat:focus-within,.matgrid .mat:hover{border-color:var(--rose)}
+@media(max-width:560px){.matgrid .mat{display:grid;grid-template-columns:1fr;gap:8px}.matgrid .ic{display:none}.matgrid .go{justify-self:start}}
 </style>
 </head>
 <body>
@@ -151,9 +156,10 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
     <div class="kicker">веду блог с нуля и показываю всё как есть</div>
     <h1>Блог с нуля<br><span class="hl">на твоих глазах</span></h1>
     <span class="script scriptline">честно, с цифрами и ИИ</span>
-    <p class="lead">Здесь лежат мои рабочие материалы: промпты, которыми я веду блог каждый день, и два гайда для старта. Забирай бесплатно и пользуйся.</p>
+    <p class="lead">Собрала в одном месте то, что помогает мне вести блог, придумывать ужин и занимать дочку без планшета. Выбирай, что пригодится сегодня.</p>
     <div class="cta">
-      <a class="btn rose" href="https://t.me/violettaproai">Телеграм-канал Виолетта про ИИ</a>
+      <a class="btn rose" href="#start">Выбрать материал ↓</a>
+      <a class="btn line" href="https://t.me/violettaproai">Виолетта про ИИ в Telegram</a>
       <a class="btn line" href="https://instagram.com/violetta.svet">Моя соц сеть</a>
     </div>
   </div>
@@ -162,9 +168,10 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
 <section class="block" id="start">
   <div class="wrap">
     <div class="kicker">с чего начать</div>
-    <h2>Три материала <span class="pk">бесплатно</span></h2>
-    <p class="sub">Каждый промпт копируется одной кнопкой, оба гайда можно скачать PDF-файлом или прочитать прямо здесь.</p>
+    <h2>Пять материалов <span class="pk">бесплатно</span></h2>
+    <p class="sub">Промпты можно скопировать одной кнопкой, а гайды и подборки сохранить в PDF.</p>
     <div class="matgrid">
+      <h3>Для блога</h3>
       <div class="mat">
         <div class="ic">✦</div>
         <div class="t"><b>Пять промптов для развития блога</b><small>мастер-настройка ИИ, аудитория, идеи рилсов, хуки, сценарии</small></div>
@@ -179,6 +186,17 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
         <div class="ic">✦</div>
         <div class="t"><b>Гайд «Нейросети с нуля»</b><small>какая нейросеть для чего, лимиты и оплата из России</small></div>
         <a class="go" href="#neiro">К гайду →</a>
+      </div>
+      <h3>Для жизни и семьи</h3>
+      <div class="mat">
+        <div class="ic" aria-hidden="true">✦</div>
+        <div class="t"><b>100 идей для детей без планшета</b><small>Выбери возраст ребёнка и отметь звёздочкой игры, которые хочется попробовать.</small></div>
+        <a class="go" href="./kids/" aria-label="Открыть подборку «100 идей для детей без планшета»">Открыть →</a>
+      </div>
+      <div class="mat">
+        <div class="ic" aria-hidden="true">✦</div>
+        <div class="t"><b>30 промптов для жизни</b><small>Что приготовить, как спланировать покупки и распределить домашние дела.</small></div>
+        <a class="go" href="./life/" aria-label="Открыть подборку «30 промптов для жизни»">Открыть →</a>
       </div>
     </div>
   </div>
@@ -643,7 +661,7 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
     <h2>Забирай <span class="pk">и пользуйся</span></h2>
     <p>Промпт — это только половина. Вторая половина — твоя живая фактура: истории, цифры, детали. Её не заменит ни один ИИ.</p>
     <div class="cta">
-      <a class="btn soft" href="#prompty">Вернуться к промптам</a>
+      <a class="btn soft" href="#start">Все бесплатные материалы</a>
     </div>
   </div>
 </section>
