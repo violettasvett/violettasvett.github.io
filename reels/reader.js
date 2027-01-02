@@ -2,7 +2,7 @@ const $=q=>document.querySelector(q), rows=[...document.querySelectorAll('articl
 let timer
 function notice(msg){clearTimeout(timer);$('[role=status]').textContent=msg;timer=setTimeout(()=>$('[role=status]').textContent='',2500)}
 async function copyText(node){
- const text=node.innerText
+ const text=node.tagName==='TEXTAREA'?node.value:node.innerText
  try{await navigator.clipboard.writeText(text)}catch{
   const area=document.createElement('textarea')
   area.value=text;area.style.cssText='position:fixed;top:0;opacity:0'
