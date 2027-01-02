@@ -1,0 +1,75 @@
+:root,.collection{--cream:#fffcf8;--bg:var(--cream);--ink:#282121;--wine:#721b32;--rose:var(--wine);--deep:var(--wine);--pink:#b55263;--line:#e4e0db;--powder:#f9e3dd;--chip:var(--powder);--btn:#f8ccbd;--btn-hover:#f2b9a6;--grey:#665b58;--muted:var(--grey);--linen:#f6f3ef}
+body{font-family:Arial,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,.pcard h3.ptitle,.collection h1,.collection h2.sec,.collection .tg-card h2{font-family:Georgia,serif;text-transform:none;font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.wide{width:min(90%,1110px);margin:auto}
+.library h2{font-size:clamp(34px,4vw,54px)}
+.library i,.block .pk{color:var(--wine);font-style:italic}
+.mast{border-bottom:1px solid var(--line);background:var(--cream)}
+.mast .wide,.mast nav,.heading,.shelf,.next{display:flex;align-items:center;justify-content:space-between}
+.mast .wide{padding:21px 0;gap:15px}
+.signature{font:italic 28px Georgia;letter-spacing:-1px}
+.mast nav{gap:clamp(18px,3vw,48px)}
+.mast nav a{font:15px Arial;color:var(--ink)}
+.channel,.shelf a,.next a,.back{font:bold 14px Arial}
+.coursebox{display:grid;align-items:center;gap:7%}
+.intro{text-align:center;padding:54px 0 64px}
+.label,.heading span,.tiles small{font:bold 12px Arial;letter-spacing:1.6px;text-transform:uppercase;color:var(--wine)}
+.label:before{content:'';display:inline-block;width:36px;border-top:1px solid #c9a07a;vertical-align:middle;margin-right:12px}
+h1{font-size:clamp(54px,6.65vw,89px);line-height:1.01;letter-spacing:-.055em;margin:28px 0 22px}
+.intro p,.coursebox p{font-size:18px;line-height:1.52;max-width:470px;margin-bottom:18px}
+.action{display:inline-block;background:var(--wine);color:#fff;padding:14px 26px;margin-top:8px;font-size:15px}
+.action:hover{background:#521323;text-decoration:none}
+.chapter{border-top:1px solid #c9a07a;padding:35px 0 55px}
+.heading{margin-bottom:26px}
+.heading i{font-size:.77em;margin-right:12px}
+.heading span{color:var(--grey);letter-spacing:1px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tiles.pair{grid-template-columns:1fr 1fr}
+.tiles a{padding:29px;display:flex;flex-direction:column;background:var(--linen);color:var(--ink);font-weight:400;transition:background .2s}
+.tiles a:first-child{background:#f8e6e0}
+.tiles a:hover,.tiles a:focus-visible{background:#f8ccbd;text-decoration:none}
+.tiles h3{margin:28px 0 12px;font-size:clamp(26px,2.4vw,35px)}
+.tiles p{color:#554944;line-height:1.5;margin-bottom:26px}
+.tiles strong{margin-top:auto;color:var(--wine);font-size:15px}
+#course{background:var(--wine);color:var(--cream)}
+.coursebox{grid-template-columns:1fr 1fr;padding:60px 0}
+.coursebox .label,.coursebox a,.coursebox i{color:#f8ccbd}
+.coursebox h2{margin-top:24px}
+.coursebox i{white-space:nowrap}
+.back{display:inline-block;margin-bottom:32px}
+.next{margin-top:36px;padding:24px 20px;border-top:1px solid var(--line);gap:15px}
+.ptoc a:hover{background:var(--linen)}
+.copy h3,.copy .tab{font-family:Arial,sans-serif}
+.copy .tab,.btn.soft{background:var(--wine);color:white}
+.pcard .pnum{color:var(--wine)}
+.dlcard,.vazhno,.ptoc,.copy,.btn{border-radius:5px}
+.shelf{width:min(90%,820px);margin:auto;border-bottom:1px solid var(--line);padding:20px 0}
+.shelf a{color:var(--wine);text-decoration:none}
+@supports selector(body:has(:target)){
+main>.block{display:none}
+main>.block:target,main>.block:has(:target){display:block}
+main:has(>.block:target) .library,main:has(>.block :target) .library{display:none}
+}
+@media(max-width:850px){
+.mast .wide{flex-wrap:wrap;padding:16px 0}
+.mast nav{order:3;flex-basis:100%;gap:8px}
+.tiles,.tiles.pair{grid-template-columns:1fr}
+.tiles h3{margin-top:15px}.tiles p{margin-bottom:16px}
+.intro{padding:36px 0}
+.intro p,.coursebox p{font-size:16px}
+}
+@media(max-width:640px){
+.signature{font-size:24px}.mast nav a,.shelf a{font-size:13px}
+.coursebox{grid-template-columns:1fr;gap:26px}
+.intro{padding:30px 0 34px}
+h1{font-size:clamp(43px,12.7vw,72px);margin:18px 0}
+.heading span{display:none}.heading i{margin-right:5px}
+.label,.tiles small{font-size:11px}
+.chapter{padding:25px 0 32px}.tiles a{padding:22px}
+.coursebox{padding:36px 0}
+section.block{padding-top:25px}section.block h2{font-size:34px}
+.back{margin-bottom:22px}.next a{font-size:13px}
+}
+.intro p{max-width:595px;margin:0 auto 18px;text-wrap:pretty}
+.intro .label:after{content:'';display:inline-block;width:36px;border-top:1px solid #c9a07a;vertical-align:middle;margin-left:12px}
+@media(max-width:365px){.intro .label:before,.intro .label:after{width:16px}}

@@ -3,11 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@violetta.svet — блог с нуля с ИИ</title>
+<title>@violetta.svet — ИИ для блога и жизни</title>
 <meta name="description" content="Веду блог с нуля и показываю всё как есть. Промпты для блога и жизни, гайды по ИИ и 100 идей для детей без планшета.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#F7F4EE; --ink:#141414; --grey:#6B6B6B;
@@ -15,63 +12,35 @@
   --line:#EBE6DD; --card:#FFFFFF;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Manrope',sans-serif;color:var(--ink);background:var(--cream);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:auto}
+body{font-family:Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.06;letter-spacing:.4px}
+h1,h2,h3{font-family:Georgia,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.06;letter-spacing:.4px}
 .kicker{font-size:12px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--rose)}
 .script{font-family:'Caveat',cursive;font-weight:700;color:var(--rose)}
 a{color:var(--rose);font-weight:700;text-decoration:none}
 a:hover{text-decoration:underline}
 
-.top{position:sticky;top:0;z-index:50;background:rgba(247,244,238,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.top .brand{font-family:'Caveat',cursive;font-weight:700;font-size:27px;color:var(--ink);letter-spacing:0}
-.top .brand span{color:var(--rose)}
-.top nav{display:flex;gap:16px}
-.top nav a{font-size:12.5px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.8px}
-.top nav a:hover{color:var(--rose);text-decoration:none}
-
-.hero{padding:64px 0 46px;position:relative;overflow:hidden}
-.hero h1{font-size:56px;margin:12px 0 8px}
-.hero h1 .hl{color:var(--rose)}
-.hero .scriptline{font-size:44px;transform:rotate(-2deg);display:inline-block;margin:2px 0 18px}
-.hero p.lead{font-size:17px;font-weight:600;max-width:520px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 26px;font-weight:800;font-size:15px;border:none;cursor:pointer;text-decoration:none!important}
 .btn.rose{background:var(--rose);color:#fff}
 .btn.rose:hover{background:#9A3A6C;text-decoration:none}
 .btn.soft{background:var(--btn);color:var(--ink)}
 .btn.soft:hover{background:var(--pink);text-decoration:none}
 .btn.line{background:transparent;border:2px solid var(--rose);color:var(--rose)}
-.hero .note{margin-top:18px;font-size:14px;color:var(--grey)}
-
-.blob{position:absolute;border-radius:58% 42% 55% 45%/52% 58% 42% 48%;z-index:-1}
-.blob.l{width:260px;height:260px;background:var(--powder);right:-90px;top:-70px;opacity:.9}
-.blob.p{width:200px;height:200px;background:var(--pink);left:-80px;bottom:-60px;opacity:.5}
-
 section.block{padding:52px 0;border-top:1px solid var(--line)}
 section.block h2{font-size:40px;margin:8px 0 12px}
 section.block h2 .pk{color:var(--rose)}
 section.block p.sub{font-size:16.5px;font-weight:600;max-width:600px}
 
-.matgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
-.mat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;gap:16px;align-items:center}
-.mat .ic{flex:0 0 52px;width:52px;height:52px;border-radius:16px;background:var(--powder);display:flex;align-items:center;justify-content:center;font-size:24px}
-.mat .t{flex:1}
-.mat .t b{font-size:16px}
-.mat .t small{display:block;color:var(--grey);font-weight:600;font-size:13.5px;margin-top:2px}
-.mat a.go{font-size:14px;white-space:nowrap}
-
 .steps{list-style:none;counter-reset:s;margin:18px 0}
 .steps li{counter-increment:s;position:relative;padding-left:46px;margin:12px 0;font-weight:600}
-.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:'Bebas Neue';font-size:22px;color:var(--rose)}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:Georgia;font-size:22px;color:var(--rose)}
 
 .copy{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:14px;padding:26px 22px 20px;position:relative;margin:20px 0}
-.copy .tab{position:absolute;top:0;left:16px;transform:translateY(-50%);background:var(--rose);color:#fff;font-family:'Manrope',sans-serif;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;padding:8px 16px;border-radius:999px;border:none;cursor:pointer}
+.copy .tab{position:absolute;top:0;left:16px;transform:translateY(-50%);background:var(--rose);color:#fff;font-family:Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;padding:8px 16px;border-radius:999px;border:none;cursor:pointer}
 .copy .tab:hover{background:#9A3A6C}
 .copy .tab.ok{background:#5E7F57}
-.copy h3{font-size:15px;font-family:'Manrope';font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--rose);margin:8px 0 6px}
+.copy h3{font-size:15px;font-family:Arial;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--rose);margin:8px 0 6px}
 .copy p{margin:6px 0;font-size:14.5px;font-weight:500}
 .copy ul,.copy ol{margin:6px 0;padding-left:20px}
 .copy li{margin:4px 0;font-size:14.5px;font-weight:500}
@@ -79,8 +48,8 @@ section.block p.sub{font-size:16.5px;font-weight:600;max-width:600px}
 .copy strong{font-weight:700}
 .ph{background:var(--powder);color:var(--rose);font-weight:700;padding:0 4px;border-radius:4px}
 .pcard{margin-top:34px}
-.pcard .pnum{font-family:'Bebas Neue';font-size:44px;color:var(--pink);line-height:1}
-.pcard h3.ptitle{font-family:'Bebas Neue';font-weight:400;font-size:26px;text-transform:uppercase;margin:2px 0 6px;letter-spacing:.4px}
+.pcard .pnum{font-family:Georgia;font-size:44px;color:var(--pink);line-height:1}
+.pcard h3.ptitle{font-family:Georgia;font-weight:400;font-size:26px;text-transform:uppercase;margin:2px 0 6px;letter-spacing:.4px}
 .pcard .pintro{color:var(--grey);font-size:14.5px;font-weight:600;max-width:600px}
 
 .dlrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -95,119 +64,63 @@ section.block p.sub{font-size:16.5px;font-weight:600;max-width:600px}
 .ptoc .ptoch{font-size:12px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--rose);padding:15px 16px 10px}
 .ptoc a{display:flex;align-items:center;gap:14px;padding:13px 16px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;border-top:1px solid var(--line)}
 .ptoc a:active{background:var(--powder)}
-.ptoc a .n{font-family:'Bebas Neue',Impact,sans-serif;font-size:21px;letter-spacing:1px;color:var(--rose);min-width:24px}
+.ptoc a .n{font-family:Georgia,Impact,sans-serif;font-size:21px;letter-spacing:1px;color:var(--rose);min-width:24px}
 .ptoc a .arr{margin-left:auto;color:var(--rose);font-size:17px}
 .vazhno{background:var(--powder);border-radius:18px;padding:20px 22px;margin-top:18px}
 .vazhno h4{font-size:12px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--rose);margin:0 0 8px}
 .vazhno p{font-size:14.5px;font-weight:600;line-height:1.5;margin:8px 0}
 .pcard{scroll-margin-top:78px}
 .block{scroll-margin-top:64px}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 .netmini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .netmini .n{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .netmini .n b{font-size:14.5px}
 .netmini .n small{display:block;font-size:13px;font-weight:600;color:var(--grey);margin-top:3px}
 @media(max-width:560px){.netmini{grid-template-columns:1fr}}
 
-.about{background:var(--powder);border-radius:24px;padding:30px 26px;margin-top:22px}
-.about p{font-weight:600;font-size:15.5px;margin:8px 0}
-.about .big{font-size:19px;font-weight:800}
-
-.final{padding:56px 0 40px;text-align:center}
-.final .kicker{display:block;margin-bottom:10px}
-.final h2{font-size:38px;margin:0 0 12px}
-.final p{max-width:520px;margin:8px auto;font-weight:600}
-.final .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
-
 footer{border-top:1px solid var(--line);padding:26px 0 34px;text-align:center}
 footer .handles{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--grey)}
 footer .handles a{color:var(--rose);margin:0 8px}
 footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
-@media(max-width:560px){
-  .hero h1{font-size:42px}
-  .top nav{display:none}
-  .mat{flex-direction:row}
-}
-.matgrid h3{margin:12px 0 0;font:italic 26px Georgia;color:var(--rose)}
-.matgrid .mat{position:relative}
-.matgrid .go:after{content:"";position:absolute;inset:0}
-.matgrid .mat:focus-within,.matgrid .mat:hover{border-color:var(--rose)}
-@media(max-width:560px){.matgrid .mat{display:grid;grid-template-columns:1fr;gap:8px}.matgrid .ic{display:none}.matgrid .go{justify-self:start}}
-</style>
-</head>
-<body>
-
-<div class="top">
-  <div class="wrap">
-    <div class="brand">@violetta.svet</div>
-    <nav>
-      <a href="#prompty">Промпты</a>
-      <a href="#pervyi-post">Первый пост</a>
-      <a href="#neiro">Нейросети</a>
-      <a href="#about">Обо мне</a>
-    </nav>
-  </div>
+</style><link rel="stylesheet" href="library.css"></head><body><header class="mast"><div class="wide">
+<a class="signature" href="#home">@violetta.svet</a>
+<nav aria-label="Разделы"><a href="#start">Для блога</a><a href="#family">Для жизни</a><a href="#course">Интенсив</a></nav>
+<a class="channel" href="https://t.me/violettaproai">Telegram ↗</a></div></header>
+<main><div class="library" id="home">
+<div class="wide intro">
+<div class="introtext"><div class="label">Бесплатная библиотека</div>
+<h1>ИИ для блога<br><i>и для жизни</i></h1>
+<p>Как снять первый Reels, придумать ужин из того, что есть дома, и занять ребёнка без планшета. Делюсь своими промптами и пошаговыми гайдами.</p>
+<a class="action" href="#start">Выбрать материал ↓</a></div>
 </div>
-
-<div class="hero">
-  <div class="blob l"></div>
-  <div class="blob p"></div>
-  <div class="wrap">
-    <div class="kicker">веду блог с нуля и показываю всё как есть</div>
-    <h1>Блог с нуля<br><span class="hl">на твоих глазах</span></h1>
-    <span class="script scriptline">честно, с цифрами и ИИ</span>
-    <p class="lead">Собрала в одном месте то, что помогает мне вести блог, придумывать ужин и занимать дочку без планшета. Выбирай, что пригодится сегодня.</p>
-    <div class="cta">
-      <a class="btn rose" href="#start">Выбрать материал ↓</a>
-      <a class="btn line" href="https://t.me/violettaproai">Виолетта про ИИ в Telegram</a>
-      <a class="btn line" href="https://instagram.com/violetta.svet">Моя соц сеть</a>
-    </div>
-  </div>
+<section class="wide chapter" id="start">
+<div class="heading"><h2><i>01</i> Для блога</h2><span>3 материала</span></div>
+<div class="tiles">
+<a href="#prompty"><small>Промпты · Reels</small><h3>5 промптов для развития блога</h3><p>Настрой ИИ под себя, разберись, кому пишешь, и пройди путь от темы до сценария.</p><strong>Выбрать промпт →</strong></a>
+<a href="#pervyi-post"><small>Гайд · 7 шагов</small><h3>Первый пост за один вечер</h3><p>Выбери тему, собери черновик и проверь, что текст звучит как ты.</p><strong>Открыть гайд →</strong></a>
+<a href="#neiro"><small>Гайд · Для начала</small><h3>Нейросети с нуля</h3><p>Если впервые открываешь чат с ИИ, начни здесь. Сравни инструменты и выбери свой.</p><strong>Открыть гайд →</strong></a>
+</div></section>
+<section class="wide chapter" id="family">
+<div class="heading"><h2><i>02</i> Для жизни и семьи</h2><span>2 подборки</span></div>
+<div class="tiles pair">
+<a href="./kids/"><small>Игры · По возрасту</small><h3>100 идей для детей без планшета</h3><p>Выбери возраст ребёнка, вытяни случайную идею или сохрани любимые игры в избранное.</p><strong>Найти игру →</strong></a>
+<a href="./life/"><small>Промпты · На каждый день</small><h3>30 промптов для жизни</h3><p>Составь меню, спланируй покупки или придумай, куда поехать на выходные.</p><strong>Выбрать задачу →</strong></a>
+</div></section>
+<section id="course"><div class="wide coursebox"><div><div class="label">Готовлю интенсив</div><h2>Блог за 7 дней <i>с ИИ</i></h2></div><div><p>Собираю короткие уроки, чтобы за неделю подготовить три поста, снять первый Reels и наметить темы на месяц.</p><p>Запись ещё не открыта. О старте расскажу в Telegram.</p><a href="https://t.me/violettaproai">Перейти в канал ↗</a></div></div></section>
 </div>
-
-<section class="block" id="start">
-  <div class="wrap">
-    <div class="kicker">с чего начать</div>
-    <h2>Пять материалов <span class="pk">бесплатно</span></h2>
-    <p class="sub">Промпты можно скопировать одной кнопкой, а гайды и подборки сохранить в PDF.</p>
-    <div class="matgrid">
-      <h3>Для блога</h3>
-      <div class="mat">
-        <div class="ic">✦</div>
-        <div class="t"><b>Пять промптов для развития блога</b><small>мастер-настройка ИИ, аудитория, идеи рилсов, хуки, сценарии</small></div>
-        <a class="go" href="#prompty">К промптам →</a>
-      </div>
-      <div class="mat">
-        <div class="ic">✦</div>
-        <div class="t"><b>Гайд «Первый пост за один вечер с ИИ»</b><small>семь шагов: от темы до нажатия «опубликовать»</small></div>
-        <a class="go" href="#pervyi-post">К гайду →</a>
-      </div>
-      <div class="mat">
-        <div class="ic">✦</div>
-        <div class="t"><b>Гайд «Нейросети с нуля»</b><small>какая нейросеть для чего, лимиты и оплата из России</small></div>
-        <a class="go" href="#neiro">К гайду →</a>
-      </div>
-      <h3>Для жизни и семьи</h3>
-      <div class="mat">
-        <div class="ic" aria-hidden="true">✦</div>
-        <div class="t"><b>100 идей для детей без планшета</b><small>Выбери возраст ребёнка и отметь звёздочкой игры, которые хочется попробовать.</small></div>
-        <a class="go" href="./kids/" aria-label="Открыть подборку «100 идей для детей без планшета»">Открыть →</a>
-      </div>
-      <div class="mat">
-        <div class="ic" aria-hidden="true">✦</div>
-        <div class="t"><b>30 промптов для жизни</b><small>Что приготовить, как спланировать покупки и распределить домашние дела.</small></div>
-        <a class="go" href="./life/" aria-label="Открыть подборку «30 промптов для жизни»">Открыть →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="block" id="prompty">
-  <div class="wrap">
+  <div class="wrap"><a class="back" href="#start">← Все материалы</a>
     <div class="kicker">материал 1 · копируй и пользуйся</div>
     <h2>Пять промптов <span class="pk">для развития блога</span></h2>
-    <p class="sub">Этими промптами я веду свой блог каждый день. Нажми «Скопировать промпт», вставь в чат с ИИ и впиши своё в розовых строках, они в квадратных скобках.</p>
-    <div class="dlcard" style="margin-bottom:8px">
+    <p class="sub">Выбери задачу, скопируй промпт и вставь в чат с ИИ. Замени текст в квадратных скобках своими данными.</p>
+        <nav class="ptoc" aria-label="Оглавление промптов">
+      <div class="ptoch">Выбери промпт и перейди сразу к нему</div>
+      <a href="#p1"><span class="n">01</span>Мастер-промпт: контент и развитие блога<span class="arr">↓</span></a>
+      <a href="#p2"><span class="n">02</span>Анализ целевой аудитории<span class="arr">↓</span></a>
+      <a href="#p3"><span class="n">03</span>20 идей рилсов по теме<span class="arr">↓</span></a>
+      <a href="#p4"><span class="n">04</span>10 хуков для рилса<span class="arr">↓</span></a>
+      <a href="#p5"><span class="n">05</span>Сценарий Reels<span class="arr">↓</span></a>
+    </nav><div class="dlcard" style="margin-bottom:8px">
       <h3>Как пользоваться</h3>
       <ol class="steps">
         <li>Выбери промпт под задачу: настроить ИИ под блог, узнать аудиторию или снять рилс.</li>
@@ -226,14 +139,7 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
       <p>Розовые строки в промптах — подсказки: впиши туда свои данные о себе, блоге и аудитории. Чем честнее фактура, тем живее тексты.</p>
       <p>И ещё: не отправляй ИИ личные данные — пароли, номера карт, паспорта. Даже если он попросит. Ему для текстов это не нужно.</p>
     </div>
-    <nav class="ptoc" aria-label="Оглавление промптов">
-      <div class="ptoch">Выбери промпт и перейди сразу к нему</div>
-      <a href="#p1"><span class="n">01</span>Мастер-промпт: контент и развитие блога<span class="arr">↓</span></a>
-      <a href="#p2"><span class="n">02</span>Анализ целевой аудитории<span class="arr">↓</span></a>
-      <a href="#p3"><span class="n">03</span>20 идей рилсов по теме<span class="arr">↓</span></a>
-      <a href="#p4"><span class="n">04</span>10 хуков для рилса<span class="arr">↓</span></a>
-      <a href="#p5"><span class="n">05</span>Сценарий Reels<span class="arr">↓</span></a>
-    </nav>
+
 
     <div class="pcard" id="p1">
       <div class="pnum">01</div>
@@ -576,10 +482,10 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
       <a class="btn line" href="https://t.me/violettaproai">Больше пользы в канале Виолетта про ИИ</a>
     </div>
   </div>
-</section>
+<div class="wrap next"><a href="#start">← В библиотеку</a><a href="#course">Блог за 7 дней →</a></div></section>
 
 <section class="block" id="pervyi-post">
-  <div class="wrap">
+  <div class="wrap"><a class="back" href="#start">← Все материалы</a>
     <div class="kicker">материал 2 · читай или скачай</div>
     <h2>Первый пост <span class="pk">за один вечер с ИИ</span></h2>
     <p class="sub">Пошаговый маршрут для тех, кому страшно начать. За один вечер ты выберешь тему, соберёшь текст с ИИ и нажмёшь «опубликовать».</p>
@@ -607,10 +513,10 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
       <a class="btn soft" href="pdf/gaid-pervyi-post-za-vecher.pdf" download>Скачать гайд PDF</a>
     </div>
   </div>
-</section>
+<div class="wrap next"><a href="#start">← В библиотеку</a><a href="#course">Блог за 7 дней →</a></div></section>
 
 <section class="block" id="neiro">
-  <div class="wrap">
+  <div class="wrap"><a class="back" href="#start">← Все материалы</a>
     <div class="kicker">материал 3 · для тех, кто начинает с нуля</div>
     <h2>Нейросети <span class="pk">с нуля</span></h2>
     <p class="sub">Какая нейросеть для чего, сколько доступно бесплатно и как платить из России. Короткая шпаргалка, полный разбор в PDF.</p>
@@ -637,42 +543,15 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
       <a class="btn soft" href="pdf/gaid-neiroseti-s-nulya.pdf" download>Скачать гайд PDF</a>
     </div>
   </div>
-</section>
+<div class="wrap next"><a href="#start">← В библиотеку</a><a href="#course">Блог за 7 дней →</a></div></section>
 
-<section class="block" id="about">
-  <div class="wrap">
-    <div class="kicker">обо мне</div>
-    <h2>Привет, я <span class="pk">Виолетта</span></h2>
-    <div class="about">
-      <p class="big">Несколько лет я продюсировала чужие онлайн-школы. Теперь решила взяться за себя.</p>
-      <p>Веду блог с нуля и показываю всё как есть: цифры, охваты, что получается, а что совсем нет. Максимально использую ИИ: контент, идеи, сценарии. Делюсь промптами и схемами, которые реально работают у меня.</p>
-      <p>Если хочешь наблюдать за путём в реальном времени и забирать работающие инструменты, следи за моими социальными сетями.</p>
-      <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px">
-        <a class="btn rose" href="https://t.me/violettaproai">Телеграм-канал Виолетта про ИИ</a>
-        <a class="btn line" href="https://instagram.com/violetta.svet">Моя соц сеть</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <div class="kicker">на прощание</div>
-    <h2>Забирай <span class="pk">и пользуйся</span></h2>
-    <p>Промпт — это только половина. Вторая половина — твоя живая фактура: истории, цифры, детали. Её не заменит ни один ИИ.</p>
-    <div class="cta">
-      <a class="btn soft" href="#start">Все бесплатные материалы</a>
-    </div>
-  </div>
-</section>
-
-<footer>
+</main><footer>
   <div class="wrap">
     <div class="handles">
       <a href="https://instagram.com/violetta.svet">inst · @violetta.svet</a> ·
       <a href="https://t.me/violettaproai">telegram · Виолетта про ИИ</a>
     </div>
-    <div class="tiny">Виолетта Светличная · блог с нуля с ИИ · материалы бесплатные</div>
+    <div class="tiny">Бесплатная библиотека · ИИ для блога и жизни</div>
     <div class="tiny" style="margin-top:8px">*Инстаграм принадлежит Meta, которая признана экстремистской организацией и запрещена в РФ</div>
   </div>
 </footer>
@@ -701,7 +580,10 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
 })();
 (function(){
   function copyText(t){
-    if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t).catch(function(){return fallback(t);});}
+    return fallback(t);
+  }
+  function fallback(t){
     var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
     document.body.appendChild(ta);ta.select();
     var ok=false;try{ok=document.execCommand('copy');}catch(e){}
@@ -720,7 +602,7 @@ footer .tiny{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600}
         btn.textContent='Скопировано ✓';btn.classList.add('ok');
         setTimeout(function(){btn.textContent='Скопировать промпт';btn.classList.remove('ok');},2200);
       }).catch(function(){
-        btn.textContent='Не получилось — выдели текст мышкой';
+        btn.textContent='Выдели и скопируй текст вручную';
       });
     });
   });
