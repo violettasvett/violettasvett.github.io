@@ -32,40 +32,131 @@ const cards=example.map((t,i)=>{
  btn.onclick=async()=>save(await png(canvas),'slide-'+num+'.png')
  return {input,canvas,btn,warning:box.querySelector('small')}
 })
+const styles=['Минимализм','Журнал','Плакат']
+const palettes=[
+ ['Океан','#102E52','#ECF6FF','#82CCFF'],
+ ['Шалфей','#153F38','#F1F8EF','#A8DFB4'],
+ ['Ирис','#34215B','#F6F2FF','#C9B3FF'],
+ ['Графит','#202227','#F5F6F8','#C9CFD9'],
+ ['Лайм','#192711','#F7F9EE','#D1FA54']
+]
+let layout=0, palette=0
+function options(id,items,choose){
+ const group=$(id)
+ items.forEach((value,i)=>{
+  const b=document.createElement('button')
+  b.type='button'
+  if(id==='#layouts'){
+   const sample=document.createElement('canvas')
+   sample.width=216;sample.height=270;sample.setAttribute('aria-hidden','true')
+   b.append(sample,value)
+  }else{
+   const strip=document.createElement('span')
+   for(const color of value.slice(1)){
+    const chip=document.createElement('i');chip.style.background=color;strip.append(chip)
+   }
+   b.append(strip,value[0])
+  }
+  b.setAttribute('aria-pressed',String(i===0))
+  b.onclick=()=>{
+   for(const item of group.children)item.setAttribute('aria-pressed',String(item===b))
+   choose(i);refresh()
+  }
+  group.append(b)
+ })
+}
+function render(canvas,text,i,style){
+ const c=canvas.getContext('2d')
+ c.save();c.scale(canvas.width/1080,canvas.height/1350)
+ const [,ink,paper,accent]=palettes[palette]
+ const dark=style===0?i===5:i===0||i===5
+ const bg=dark?ink:(i===2||style===2&&i===4?accent:paper)
+ const fg=dark?paper:ink,detail=dark?accent:ink
+ function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ function type(str,x,y,font,color,align='left'){
+  c.textAlign=align;c.font=font;c.fillStyle=color;c.fillText(str,x,y)
+ }
+ function disc(x,y,r,color){
+  c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()
+ }
+ const n='0'+(i+1)
+ rect(0,0,1080,1350,bg)
+ if(style===0){
+  for(const x of [88,992])for(const y of [100,1250]){
+   rect(x-12,y,26,2,fg);rect(x,y-12,2,26,fg)
+  }
+  type(n+'   /   06',540,115,'36px Arial',fg,'center')
+  for(let k=0;k<6;k++)disc(440+k*40,1247,k===i?12:5,fg)
+ }else if(style===1){
+  type(n,72,232,'italic 230px Georgia, serif',detail)
+  type('из 06',992,225,'48px Georgia, serif',fg,'right')
+  rect(86,278,908,3,fg);rect(86,1190,908,2,fg)
+  for(let j=0;j<6;j++)rect(86+j*154,1217,138,j===i?18:3,detail)
+ }else{
+  const face=dark?accent:ink
+  rect(80,87,212,90,face)
+  type(n+' / 06',186,147,'bold 41px Arial',dark?ink:paper,'center')
+  c.save();c.translate(888,160);c.rotate(i*.28)
+  for(let j=0;j<8;j++){rect(-116,-13,232,26,face);c.rotate(Math.PI/8)}
+  c.restore()
+  for(let j=0;j<3;j++){
+   c.beginPath();c.lineWidth=28;c.strokeStyle=face
+   c.moveTo(-40,1200+j*52)
+   for(let x=-40;x<1100;x+=180)c.quadraticCurveTo(x+90,1200+j*52+(x%360===140?86:-86),x+180,1200+j*52)
+   c.stroke()
+  }
+ }
+ const maxWidth=style===0?866:906
+ const height=[910,810,802][style]
+ const middle=[675,732,710][style]
+ const font=['Arial, sans-serif','Georgia, serif','Arial, sans-serif'][style]
+ const weight=style===2?'bold ':style===1&&(i===0||i===5)?'italic ':''
+ const lineRatio=[1.22,1.14,1.09][style]
+ const words=text.split(/\s+/)
+ for(let size=(i===0?110:86);size>=20;size-=2){
+  c.font=weight+size+'px '+font
+  let lines=[],line=''
+  for(const word of words){
+   const next=line?line+' '+word:word
+   if(c.measureText(next).width<=maxWidth){line=next;continue}
+   if(line)lines.push(line)
+   line=''
+   for(const ch of word){
+    if(c.measureText(line+ch).width>maxWidth){lines.push(line);line=''}
+    line+=ch
+   }
+  }
+  if(line)lines.push(line)
+  const step=size*lineRatio
+  if(step*lines.length>height)continue
+  if(lines.length>1&&lines.at(-1).length<5&&size>60&&size>(i===0?100:78))continue
+  c.textAlign=style===0?'center':'left';c.fillStyle=fg
+  lines.forEach((v,j)=>c.fillText(v,style===0?540:86,middle+(j-(lines.length-1)/2)*step+size*.3))
+  break
+ }
+ c.restore()
+}
 function draw(i){
- const {input,canvas,btn,warning}=cards[i],c=canvas.getContext('2d')
- const text=input.value.trim(),dark=i===0||i===5
+ const {input,canvas,btn,warning}=cards[i],text=input.value.trim()
  btn.disabled=!text||text.length>300
  warning.textContent=btn.disabled?(text?'Сократи текст до 300 знаков. ':'Добавь текст слайда. '):''
  $('#zip').disabled=cards.some(x=>x.btn.disabled)
- const wine='#721b32',paper='#fffcf8',peach='#f8ccbd'
- c.fillStyle=dark?wine:[paper,'#f7eee8',paper,peach][i-1];c.fillRect(0,0,1080,1350)
- c.fillStyle=dark?peach:wine;c.font='italic 64px Georgia';c.fillText('0'+(i+1),82,137)
- c.font='32px Arial';c.fillText('/ 06',176,134);c.fillRect(84,181,912,2)
- let lines=[]
- for(let size=i===0?102:76;size>=28;size-=2){
-  c.font=(i===0?'italic ':'')+size+'px Georgia, serif'
-  lines=[];let line=''
-  for(let word of (btn.disabled?'…':text).split(/\s+/)){
-   if(c.measureText(line+' '+word).width>892&&line){lines.push(line);line=''}
-   if(c.measureText(word).width>892){
-    let frag=''
-    for(const ch of word){if(c.measureText(frag+ch).width>892){lines.push(frag);frag=''}frag+=ch}
-    word=frag
-   }
-   line+=(line?' ':'')+word
-  }
-  lines.push(line)
-  if(lines.length*size*1.22<=910){
-   c.fillStyle=dark?paper:wine
-   lines.forEach((v,j)=>c.fillText(v,86,675+(j-(lines.length-1)/2)*size*1.22+size*.28))
-   break
-  }
- }
- c.fillStyle=dark?peach:wine;c.fillRect(84,1175,912,2)
- if(i<5){c.fillRect(853,1250,140,4);c.strokeStyle=c.fillStyle;c.lineWidth=4;c.beginPath();c.moveTo(958,1220);c.lineTo(995,1252);c.lineTo(958,1284);c.stroke()}
+ render(canvas,btn.disabled?'…':text,i,layout)
+ if(i===0)document.querySelectorAll('#layouts canvas').forEach((el,k)=>render(el,btn.disabled?'…':text,0,k))
+ const thumb=$('#overview').children[i]
+ thumb.getContext('2d').drawImage(canvas,0,0,thumb.width,thumb.height)
 }
-cards.forEach((_,i)=>draw(i))
+function refresh(){
+ cards.forEach((_,i)=>draw(i))
+ $('#selection').textContent=styles[layout]+' · '+palettes[palette][0]
+}
+options('#layouts',styles,i=>layout=i)
+options('#palettes',palettes,i=>palette=i)
+for(const card of cards){
+ const t=document.createElement('canvas');t.width=224;t.height=280
+ $('#overview').append(t)
+}
+refresh()
 $('#apply').onclick=()=>{
  const raw=$('#answer').value.replace(/\*\*/g,'').trim()
  const parts=raw.replace(/^7[.):]\s*(?=подпись)/im,'').split(/^\s*подпись(?: к (?:посту|публикации))?\s*[:—-]\s*/im)

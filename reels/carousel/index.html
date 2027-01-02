@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Карусель с помощью ИИ · @violetta.svet</title>
-<link rel="stylesheet" href="../reader.css"><link rel="stylesheet" href="maker.css">
+<link rel="stylesheet" href="../reader.css"><link rel="stylesheet" href="maker.css?v=21">
 <body><nav><a href="../../#start">← Reels и контент</a><a href="https://t.me/violettaproai">Telegram ↗</a></nav>
 <header><small>@violetta.svet &nbsp; / &nbsp; Конструктор</small><h1>Карусель с помощью ИИ</h1>
-<p>Карусель — это один пост с картинками, которые листают по порядку. Здесь ты сделаешь шесть таких картинок и подпись. Оформление уже готово.</p>
+<p>Карусель — это один пост с картинками, которые листают по порядку. Здесь ты сделаешь шесть таких картинок и подпись. Выбери один из трёх шаблонов и одну из пяти палитр.</p>
 <div class="screen"><p>Сначала посмотри, как это работает. Внизу уже заполнен пример про съёмку Reels, когда дома шумно.</p>
-<a class="primary" href="#result">Посмотреть готовую карусель ↓</a> <a download href="carousel.pdf">Скачать инструкцию PDF</a></div>
+<a class="primary" href="#result">Примерить шаблоны ↓</a> <a download href="carousel.pdf?v=21">Скачать инструкцию PDF</a></div>
 <div class="paper">Открой <a href="https://violettasvett.github.io/reels/carousel/">violettasvett.github.io/reels/carousel/</a> для создания картинок. В PDF — инструкция и пример.</div></header>
 <main><section id="idea"><h2>1. О чём твой пост?</h2>
 <p>Для пробы оставь мой пример. Для своего поста замени ответы в двух полях. Запрос ниже изменится сам.</p>
@@ -21,7 +21,15 @@
 <div class="screen"><label for="answer">Ответ из чата</label><textarea rows="6" id="answer" placeholder="1. Заголовок&#10;2. Ситуация&#10;3. Первый шаг&#10;4. Второй шаг&#10;5. Пример&#10;6. Что попробовать&#10;Подпись: текст поста"></textarea>
 <button id="demo">Вставить пример</button> <button id="apply" class="primary">Собрать слайды</button><p role="alert" id="error"></p></div>
 <p class="paper">Если сайт не распознал нумерацию, впиши текст отдельно под каждой картинкой. Подпись к посту вставь в последнее поле.</p></section>
-<section id="result"><h2>4. Проверь шесть картинок</h2>
+<section id="result"><h2>4. Выбери оформление</h2>
+<p class="paper">Нажми на шаблон и палитру. Все шесть картинок обновятся вместе. Под каждой картинкой можно исправить текст.</p>
+<div class="screen chooser">
+<p>Нажми на обложку, затем выбери цвета. Текст сохранится при смене оформления.</p>
+<div id="layouts" role="group" aria-label="Шаблон"></div>
+<div id="palettes" role="group" aria-label="Палитра"></div>
+<p id="selection" aria-live="polite"></p>
+<div id="overview" aria-hidden="true"></div>
+</div>
 <p class="screen" id="mode">Сейчас здесь пример. <a href="#idea">Начни со своей темы ↑</a> или отредактируй текст прямо под картинками. Изменения видны сразу.</p>
 <div id="slides"></div>
 <label for="caption">Подпись к посту</label><textarea rows="3" id="caption">Когда дома шумно, я бы начала со съёмки без голоса. А тебе проще говорить в кадре или озвучивать потом?</textarea>
@@ -32,4 +40,4 @@
 <p>Создай публикацию в Instagram. Выбери несколько фото и отметь их от 01 до 06. Проверь порядок и края слайдов, вставь подпись и посмотри пост перед публикацией.</p>
 <small class="screen">Текст остаётся в этой вкладке. Сохрани картинки и подпись до перезагрузки. Сайт ничего не публикует за тебя.</small></section></main>
 <footer><h2>Что дальше?</h2><a href="../hooks/">300 хуков для обложки →</a><a href="../style/">Как научить ИИ писать твоим языком →</a><a href="../../#course">Об интенсиве «Блог за 7 дней с ИИ» →</a><a href="https://t.me/violettaproai">Читать «Виолетта про ИИ» в Telegram ↗</a></footer>
-<div role="status"></div><script src="../reader.js?v=2"></script><script src="maker.js"></script></body></html>
+<div role="status"></div><script src="../reader.js?v=2"></script><script src="maker.js?v=21"></script></body></html>
